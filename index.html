@@ -60,6 +60,8 @@
         overflow-y: auto; 
         z-index: 2;
         border-right: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
     }
 
     .right { 
@@ -70,11 +72,21 @@
         flex-direction: column;
         z-index: 1;
         transition: box-shadow 0.4s ease, background 0.4s ease;
+        overflow-y: auto;
     }
 
     .right.copied-flash {
         background: rgba(16, 185, 129, 0.05);
         box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.1);
+    }
+
+    .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 20px;
+        padding-right: 66px;
     }
 
     .theme-toggle {
@@ -94,14 +106,35 @@
         transition: all 0.2s;
     }
 
+    .daily-widget {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg-light);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 3px 9px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--dusseldorp-grey);
+        transition: all 0.25s ease;
+    }
+    .daily-widget.milestone {
+        border-color: rgba(28, 105, 212, 0.45);
+        background: rgba(28, 105, 212, 0.08);
+        color: var(--dusseldorp-blue);
+    }
+    body.dark-mode .daily-widget.milestone {
+        background: rgba(28, 105, 212, 0.18);
+        color: #93c5fd;
+    }
+
     .logo-container { 
-        margin-top: 5px;
-        margin-bottom: 25px; 
+        margin: 0;
         text-align: left;
     }
     
     .logo-container img { 
-        height: 45px;
+        height: 40px;
         width: auto; 
         transition: filter 0.3s; 
     }
@@ -233,52 +266,139 @@
     .btn-copy { background: var(--dusseldorp-blue); color: var(--white); margin-top: 2px; padding: 10px; border:none; border-radius:5px; cursor:pointer; font-weight:700; width:100%; text-transform:uppercase; font-size:12px; transition: background 0.2s, opacity 0.2s; }
     .btn-copy:hover:not(:disabled) { background: #1656b0; }
     .btn-copy:disabled { opacity: 0.4; cursor: not-allowed; }
-    
-    .btn-snel-wissel { 
-        background: #fff5f5; 
-        color: var(--danger); 
-        border: 1px solid #fca5a5; 
-        padding: 8px 10px; 
-        border-radius: 5px; 
-        cursor: pointer; 
-        font-weight: 700; 
-        width: 100%; 
-        font-size: 11px; 
-        margin-bottom: 10px;
-        text-align: center;
-        transition: all 0.2s;
-    }
-    .btn-snel-wissel:hover { 
-        background: var(--danger); 
-        color: var(--white); 
-    }
-    body.dark-mode .btn-snel-wissel {
-        background: #2a1215;
-        border-color: #991b1b;
-        color: #f87171;
-    }
-    body.dark-mode .btn-snel-wissel:hover {
-        background: var(--danger);
-        color: var(--white);
-    }
 
     .btn-reset { background: transparent; color: var(--dusseldorp-grey); margin-top: 12px; width: 100%; border: 1px solid var(--border-color); padding: 5px; cursor:pointer; border-radius:5px; font-size: 11px; }
     .btn-reset:hover { background: var(--bg-light); color: var(--text-main); }
 
     #copyStatus { height: 15px; margin-top: 4px; text-align: center; color: var(--success); font-size: 10px; font-weight: bold; }
 
-    .checklist-wrapper { margin-top: auto; padding-top: 10px; }
-    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0; margin: 0; list-style: none; }
-    .checklist li { 
-        font-size: 11px; 
-        color: var(--dusseldorp-grey); 
-        position: relative; 
-        padding-left: 12px; 
-        line-height: 1.2;
-        transition: opacity 0.2s;
+    .checklist-wrapper { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-color); }
+    .checklist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .checklist-counter {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--dusseldorp-grey);
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        padding: 2px 7px;
+        border-radius: 10px;
+        transition: all 0.25s ease;
     }
-    .checklist li::before { content: "•"; position: absolute; left: 0; color: var(--dusseldorp-blue); font-weight: bold; }
-    .checklist li.dim { opacity: 0.3; }
+    .checklist-counter.complete {
+        color: #065f46;
+        background: #d1fae5;
+        border-color: #6ee7b7;
+    }
+    body.dark-mode .checklist-counter.complete {
+        color: #a7f3d0;
+        background: rgba(16, 185, 129, 0.18);
+        border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .checklist-progress {
+        width: 100%;
+        height: 3px;
+        background: var(--border-color);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 7px;
+    }
+    .checklist-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: var(--success);
+        transition: width 0.25s ease;
+    }
+
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0; margin: 0; list-style: none; }
+    .check-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 5px;
+        border: 1px solid var(--border-color);
+        background: var(--input-bg);
+        font-size: 10.8px;
+        color: var(--text-main);
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+        line-height: 1.2;
+    }
+    .check-item:hover {
+        border-color: #cbd5e1;
+        background: var(--white);
+    }
+    body.dark-mode .check-item:hover {
+        background: #2b2b2b;
+    }
+    .check-item input[type="checkbox"] {
+        display: none;
+    }
+    .check-box {
+        width: 14px;
+        height: 14px;
+        min-width: 14px;
+        border-radius: 4px;
+        border: 1.5px solid var(--dusseldorp-grey);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        font-weight: 800;
+        color: transparent;
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .check-label {
+        flex: 1;
+    }
+    .check-tag {
+        font-size: 8.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--dusseldorp-grey);
+        opacity: 0.75;
+    }
+
+    .check-item.focus-item:not(.checked):not(.nvt) {
+        border-color: rgba(28, 105, 212, 0.45);
+        box-shadow: inset 2px 0 0 var(--dusseldorp-blue);
+    }
+    .check-item.focus-item:not(.checked):not(.nvt) .check-box {
+        border-color: var(--dusseldorp-blue);
+    }
+
+    .check-item.checked {
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.55);
+        color: #065f46;
+        transform: scale(1.01);
+        box-shadow: none;
+    }
+    body.dark-mode .check-item.checked {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: rgba(16, 185, 129, 0.5);
+        color: #a7f3d0;
+    }
+    .check-item.checked .check-box {
+        background: var(--success);
+        border-color: var(--success);
+        color: #ffffff;
+        transform: scale(1.08);
+    }
+    .check-item.checked .check-label {
+        text-decoration: line-through;
+        text-decoration-thickness: 1.5px;
+        opacity: 0.9;
+    }
+
+    .check-item.nvt:not(.checked) {
+        opacity: 0.42;
+        background: var(--bg-light);
+        box-shadow: none;
+    }
 </style>
 </head>
 <body>
@@ -286,8 +406,13 @@
 <div class="wrapper">
     <div class="left">
         <button class="theme-toggle" onclick="toggleTheme()">Modus</button>
-        <div class="logo-container">
-            <img src="dusseldorp-bmw-dark.webp" alt="Logo">
+        <div class="top-bar">
+            <div class="logo-container">
+                <img src="dusseldorp-bmw-dark.webp" alt="Logo">
+            </div>
+            <div class="daily-widget" id="dailyWidget" title="Aantal gekopieerde werkorders vandaag (telt 1x per sessie)">
+                <span id="dailyCountText">Vandaag: 0</span>
+            </div>
         </div>
         
         <span class="section-title">1. Locatie & Aanvraag</span>
@@ -295,7 +420,7 @@
             <select id="vestiging">
                 <option value="Apeldoorn">Apeldoorn</option><option value="Zwolle">Zwolle</option><option value="Deventer">Deventer</option>
                 <option value="Alkmaar">Alkmaar</option><option value="Hoorn">Hoorn</option><option value="Oostzaan">Oostzaan</option>
-                <option value="Den Haag">Den Haag</option><option value="Wateringen">Wateringen</option>
+                <option value="Den Haag BMW">Den Haag BMW</option><option value="Den Haag Mini">Den Haag Mini</option><option value="Wateringen">Wateringen</option>
                 <option value="Rotterdam West">Rotterdam West</option><option value="Rotterdam Noord">Rotterdam Noord</option>
                 <option value="Brielle">Brielle</option>
             </select>
@@ -344,6 +469,7 @@
             <label class="option opt-verplicht"><input type="checkbox" id="tra"> TRA</label>
             <label class="option opt-verplicht"><input type="checkbox" id="diagnose"> Diagnose</label>
             <label class="option opt-verplicht"><input type="checkbox" id="eindeGarantie"> Einde garantie controle</label>
+            <label class="option opt-verplicht full"><input type="checkbox" id="wisserbladen"> Wisserbladen vervangen</label>
         </div>
 
         <span class="sub-label">VERVANGEND VERVOER</span>
@@ -361,34 +487,72 @@
     <div class="middle">
         <span class="section-title">Advies & Werkorder</span>
         <div id="resultaat"></div>
+
+        <div class="checklist-wrapper">
+            <div class="checklist-header">
+                <span class="section-title" style="border: none; padding: 0; margin: 0;">Controlepunten</span>
+                <span id="checklistCounter" class="checklist-counter">0 / 8 afgevinkt</span>
+            </div>
+            <div class="checklist-progress">
+                <div id="checklistProgressBar" class="checklist-progress-bar"></div>
+            </div>
+            <div class="checklist" id="checklist">
+                <label class="check-item focus-item" data-key="debiteur">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">Debiteur/eigenaar of bestuurder klopt</span>
+                </label>
+                <label class="check-item focus-item" data-key="apk">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">APK datum gecontroleerd</span>
+                    <span class="check-tag"></span>
+                </label>
+                <label class="check-item focus-item" data-key="emc">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">EMC gecontroleerd</span>
+                    <span class="check-tag"></span>
+                </label>
+                <label class="check-item focus-item" data-key="scm">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">SCM gecontroleerd</span>
+                </label>
+                <label class="check-item" data-key="bsi">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">BSI gecontroleerd (actief op voertuig?)</span>
+                    <span class="check-tag"></span>
+                </label>
+                <label class="check-item" data-key="wielwissel">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">Wielwissel gecontroleerd</span>
+                    <span class="check-tag"></span>
+                </label>
+                <label class="check-item" data-key="garantie">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">Einde Garantie gecontroleerd</span>
+                    <span class="check-tag"></span>
+                </label>
+                <label class="check-item" data-key="vervangendVervoer">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span class="check-box">✓</span>
+                    <span class="check-label">Vervangend vervoer gecontroleerd</span>
+                    <span class="check-tag"></span>
+                </label>
+            </div>
+        </div>
     </div>
 
     <div class="right" id="rightCol">
         <span class="section-title">Concept klantbericht</span>
-        
-        <button onclick="laadWielwisselBericht()" class="btn-snel-wissel">🛞 Snelbericht Wiel set wissel laden</button>
 
         <textarea id="klantbericht" readonly placeholder="Selecteer eerst de factoren links..."></textarea>
         <button onclick="kopieerBericht()" class="btn-copy" id="copyBtn" disabled>Kopieer bericht</button>
         <div id="copyStatus"></div>
-
-        <div class="checklist-wrapper">
-            <span class="section-title" style="border: none; padding: 0;">Laatste controle</span>
-            <ul class="checklist" id="checklist">
-                <li data-key="klant">Klantgegevens controleren</li>
-                <li data-key="awp">AWP en werkorder compleet</li>
-                <li data-key="planning">Planning correct</li>
-                <li data-key="bsi">BSI/Lease correct verwerkt</li>
-                <li data-key="mobo">MOBO gesynchroniseerd</li>
-                <li data-key="menu">Juiste menu’s gebruikt (B / W / Z)</li>
-                <li data-key="memo">Memo’s gecontroleerd</li>
-                <li data-key="dossier">Dossier zichtbaar</li>
-                <li data-key="batterij">Batterij toegevoegd indien nodig</li>
-                <li data-key="bericht">Klantbericht verstuurd</li>
-                <li data-key="apk">APK / Diagnose / Acties correct verwerkt</li>
-                <li data-key="werkvoorbereiding">Werkvoorbereiding afgevinkt</li>
-            </ul>
-        </div>
     </div>
 </div>
 
@@ -400,16 +564,108 @@ const BERICHTEN = {
     evUpsell: "Binnenkort verwelkomen wij u graag in onze werkplaats. \nUw werkorder is inmiddels compleet en inzichtelijk gemaakt via uw afspraakgegevens. \n\nHier vindt u alle voor uw voertuig noodzakelijke werkzaamheden, aangevuld met de door ons geadviseerde werkzaamheden. Wij adviseren een Microfilterhuis-reiniging in combinatie met de Service Microfilter. Deze behandeling zorgt voor een inwendige reiniging van het aircosysteem, waarbij schimmels en bacteriën worden verwijderd. Dit draagt bij aan een frisser en gezonder klimaat in uw auto.\n\nDaarnaast adviseren wij een Airco Service in combinatie met de Service Remvloeistof. Uw airconditioning verliest ieder jaar gemiddeld zo’n 10% van het koudemiddel. Met de Dusseldorp Aircoservice controleren wij het systeem op lekkage en vullen wij het verloren koudemiddel aan, zodat uw airco optimaal blijft functioneren.\n\nWij vragen u vriendelijk om de werkzaamheden vooraf te controleren. Als u akkoord bent, kunt u de werkorder alvast digitaal ondertekenen. Dit zorgt voor een kortere wachttijd aan de balie. Op de dag van uw afspraak hoeft u dan alleen nog uw sleutel in te leveren. \n\nHeeft u nog aanvullende wensen? Geef dit dan uiterlijk twee dagen vóór uw afspraak aan via een chatbericht. Latere verzoeken nemen wij graag in overweging, maar kunnen we niet altijd meer inplannen.\n\nWij verzoeken u vriendelijk om bij uw werkplaatsafspraak altijd de fysieke sleutel mee te nemen.",
     alleenRem: "Binnenkort verwelkomen wij u graag in onze werkplaats. \n\nUw werkorder is inmiddels compleet en inzichtelijk gemaakt via uw afspraakgegevens. \nHier vindt u alle voor uw voertuig noodzakelijke werkzaamheden, aangevuld met de door ons geadviseerde Airco Service in combinatie met de Service Remvloeistof. Wij adviseren deze aanvullende service omdat uw airconditioning ieder jaar gemiddeld zo’n 10% van het koudemiddel verliest. Met de Dusseldorp Aircoservice controleren wij het systeem op lekkage en vullen wij het verloren koudemiddel aan, zodat uw airco optimaal blijft functioneren.\n\nWij vragen u vriendelijk om de werkzaamheden vooraf te controleren. Als u akkoord bent, kunt u de werkorder alvast digitaal ondertekenen. Dit zorgt voor een kortere wachttijd aan de balie. Op de dag van uw afspraak hoeft u dan alleen nog uw sleutel in te leveren. \n\nHeeft u nog aanvullende wensen? Geef dit dan uiterlijk twee dagen vóór uw afspraak aan via een chatbericht. Latere verzoeken nemen wij graag in overweging, maar kunnen we niet altijd meer inplannen.\n\nWij verzoeken u vriendelijk om bij uw werkplaatsafspraak altijd de fysieke sleutel mee te nemen.",
     alleenOlie: "Binnenkort verwelkomen wij u graag in onze werkplaats. \n\nUw werkorder is inmiddels compleet en inzichtelijk gemaakt via uw afspraakgegevens. \nHier vindt u alle voor uw voertuig noodzakelijke werkzaamheden, aangevuld met de door ons geadviseerde Airco-reiniging in combinatie met de Service Microfilter. Wij adviseren deze aanvullende service omdat hiermee het aircosysteem inwendig wordt gereinigd van schimmels en bacteriën, wat zorgt voor een gezonder klimaat in uw auto.\n\nWij vragen u vriendelijk om de werkzaamheden vooraf te controleren. Als u akkoord bent, kunt u de werkorder alvast digitaal ondertekenen. Dit zorgt voor een kortere wachttijd aan de balie. Op de dag van uw afspraak hoeft u dan alleen nog uw sleutel in te leveren. \n\nHeeft u nog aanvullende wensen? Geef dit dan uiterlijk twee dagen vóór uw afspraak aan via een chatbericht. Latere verzoeken nemen wij graag in overweging, maar kunnen we niet altijd meer inplannen.\n\nWij verzoeken u vriendelijk om bij uw werkplaatsafspraak altijd de fysieke sleutel mee te nemen.",
-    wielwissel: (vestiging) => `Geachte heer/mevrouw [Klantnaam],\n\nHierbij bevestigen wij uw afspraak voor de bandenwissel. Om de wachttijd voor u te verkorten is er tijdens deze afspraak geen gelegenheid tot het uitvoeren van extra werkzaamheden.\n\nMet vriendelijke groet,\nDusseldorp ${vestiging}`,
     afsluiting: (vestiging) => `\n\nMet vriendelijke groet,\nDusseldorp ${vestiging}`
 };
 
+const MOBO_VESTIGINGEN = ['Apeldoorn', 'Zwolle', 'Oostzaan', 'Hoorn', 'Alkmaar', 'Wateringen', 'Den Haag BMW', 'Den Haag Mini'];
+
+let huidigeSessieGeteld = false;
+
+function getVandaagSleutel() {
+    const nu = new Date();
+    const jaar = nu.getFullYear();
+    const maand = String(nu.getMonth() + 1).padStart(2, '0');
+    const dag = String(nu.getDate()).padStart(2, '0');
+    return `dagteller_${jaar}-${maand}-${dag}`;
+}
+
+function leesDagteller() {
+    const val = parseInt(localStorage.getItem(getVandaagSleutel()) || '0', 10);
+    return Number.isNaN(val) ? 0 : Math.max(0, val);
+}
+
+function schrijfDagteller(aantal) {
+    const veilig = Math.max(0, aantal);
+    localStorage.setItem(getVandaagSleutel(), String(veilig));
+    renderDagteller(veilig);
+}
+
+function renderDagteller(aantal) {
+    const textEl = document.getElementById('dailyCountText');
+    const widgetEl = document.getElementById('dailyWidget');
+    textEl.textContent = `Vandaag: ${aantal}`;
+    const isMilestone = aantal > 0 && aantal % 25 === 0;
+    widgetEl.classList.toggle('milestone', isMilestone);
+}
+
 if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-mode');
-if (localStorage.getItem('vestiging')) document.getElementById('vestiging').value = localStorage.getItem('vestiging');
+if (localStorage.getItem('vestiging')) {
+    const savedVestiging = localStorage.getItem('vestiging');
+    const selectEl = document.getElementById('vestiging');
+    if (Array.from(selectEl.options).some(opt => opt.value === savedVestiging)) {
+        selectEl.value = savedVestiging;
+    }
+}
 
 function toggleTheme() { 
     document.body.classList.toggle('dark-mode');
     localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+}
+
+function toggleCheckItem(input) {
+    const label = input.closest('.check-item');
+    label.classList.toggle('checked', input.checked);
+    updateChecklistCounter();
+}
+
+function updateChecklistCounter() {
+    const items = Array.from(document.querySelectorAll('#checklist .check-item'));
+    const relevantItems = items.filter(el => !el.classList.contains('nvt') || el.querySelector('input').checked);
+    const totalCount = relevantItems.length;
+    const checkedCount = relevantItems.filter(el => el.querySelector('input').checked).length;
+
+    const counter = document.getElementById('checklistCounter');
+    const bar = document.getElementById('checklistProgressBar');
+
+    if (totalCount === 0) {
+        counter.textContent = '0 / 0 afgevinkt';
+        counter.classList.remove('complete');
+        bar.style.width = '0%';
+        return;
+    }
+
+    counter.textContent = `${checkedCount} / ${totalCount} afgevinkt`;
+    counter.classList.toggle('complete', checkedCount === totalCount);
+    bar.style.width = `${Math.round((checkedCount / totalCount) * 100)}%`;
+}
+
+function updateChecklistRelevance(context = {}) {
+    const {
+        klant = null,
+        bsi = false,
+        eindeGarantie = false,
+        mobiliteit = null,
+        vestiging = ''
+    } = context;
+
+    const isMoboVestiging = MOBO_VESTIGINGEN.includes(vestiging);
+
+    const setStatus = (key, isRelevant, isFocus = false) => {
+        const el = document.querySelector(`#checklist .check-item[data-key="${key}"]`);
+        if (!el) return;
+        const tag = el.querySelector('.check-tag');
+        el.classList.toggle('nvt', !isRelevant);
+        el.classList.toggle('focus-item', isRelevant && isFocus);
+        if (tag) tag.textContent = isRelevant ? '' : 'n.v.t.';
+    };
+
+    setStatus('apk', true, true);
+    setStatus('emc', true, true);
+    setStatus('bsi', true, bsi || klant === 'lease');
+    setStatus('wielwissel', true, false);
+    setStatus('garantie', eindeGarantie || klant === 'particulier', eindeGarantie);
+    setStatus('vervangendVervoer', mobiliteit === 'vervoer' || isMoboVestiging, mobiliteit === 'vervoer' || isMoboVestiging);
+    updateChecklistCounter();
 }
 
 document.getElementById('geenOnderhoud').addEventListener('change', function() {
@@ -451,7 +707,7 @@ document.querySelectorAll('.onderhoud-input').forEach(el => {
 });
 
 document.querySelectorAll('input').forEach(el => {
-    if (!el.classList.contains('onderhoud-input') && el.id !== 'geenOnderhoud' && el.name !== 'voertuig') {
+    if (!el.classList.contains('onderhoud-input') && el.id !== 'geenOnderhoud' && el.name !== 'voertuig' && !el.closest('#checklist')) {
         el.addEventListener('change', bereken);
     }
 });
@@ -460,13 +716,6 @@ document.getElementById('vestiging').addEventListener('change', function() {
     localStorage.setItem('vestiging', this.value);
     bereken();
 });
-
-function laadWielwisselBericht() {
-    let vestiging = document.getElementById('vestiging').value;
-    document.getElementById('klantbericht').value = BERICHTEN.wielwissel(vestiging);
-    document.getElementById('resultaat').innerHTML = `<div class="block green"><b>🛞 Snelbericht geladen:</b><div class="list-item">Wiel set wissel klantbericht klaargezet.</div></div>`;
-    document.getElementById('copyBtn').disabled = false;
-}
 
 async function kopieerBericht() {
     const tekst = document.getElementById('klantbericht');
@@ -479,6 +728,11 @@ async function kopieerBericht() {
     } catch {
         document.execCommand('copy');
     }
+
+    if (!huidigeSessieGeteld) {
+        huidigeSessieGeteld = true;
+        schrijfDagteller(leesDagteller() + 1);
+    }
     
     document.getElementById('copyStatus').textContent = "✔ GEKOPIEERD NAAR KLEMBORD";
     rightCol.classList.add('copied-flash');
@@ -486,18 +740,6 @@ async function kopieerBericht() {
         document.getElementById('copyStatus').textContent = "";
         rightCol.classList.remove('copied-flash');
     }, 1200);
-}
-
-function updateChecklist(context) {
-    const { bsi, klant, apk, diagnose, tra, olie, rem, voertuig } = context;
-    document.querySelectorAll('#checklist li').forEach(li => {
-        const key = li.dataset.key;
-        let dim = false;
-        if (key === 'bsi' && !bsi && klant !== 'lease') dim = true;
-        if (key === 'apk' && !apk && !diagnose && !tra) dim = true;
-        if (key === 'batterij' && !olie && voertuig !== 'ev') dim = true;
-        li.classList.toggle('dim', dim);
-    });
 }
 
 function updateMissingIndicator() {
@@ -536,6 +778,16 @@ function bereken() {
     }
 
     let upsellRadio = document.querySelector('input[name="upsellStatus"]:checked');
+    const mobiliteitRadio = document.querySelector('input[name="mobiliteit"]:checked');
+    const mobiliteit = mobiliteitRadio ? mobiliteitRadio.value : null;
+
+    updateChecklistRelevance({
+        klant: klantRadio ? klantRadio.value : null,
+        bsi: document.getElementById('bsi').checked,
+        eindeGarantie: document.getElementById('eindeGarantie').checked,
+        mobiliteit,
+        vestiging
+    });
 
     if (!klantRadio || !voertuigRadio) {
         document.getElementById('resultaat').innerHTML = `<div class="block" style="border-left: 4px solid var(--dusseldorp-grey);"><b>Wacht op invoer</b>Selecteer links het klanttype en voertuigtype om het advies te genereren.</div>`;
@@ -565,6 +817,7 @@ function bereken() {
     let tra = document.getElementById('tra').checked;
     let diagnose = document.getElementById('diagnose').checked;
     let eindeGarantie = document.getElementById('eindeGarantie').checked;
+    let wisserbladen = document.getElementById('wisserbladen').checked;
 
     ['olieOptie','transmissieOptie'].forEach(id => {
         const wrapper = document.getElementById(id);
@@ -574,10 +827,7 @@ function bereken() {
 
     let heeftOnderhoud = olie || rem || voertuigcheck || remmen;
     let heeftUpsell = olie || rem || voertuigcheck; 
-    let alleenTraOfApk = geenOnderhoud || ((tra || apk || diagnose || transmissie || eindeGarantie) && !heeftOnderhoud);
-
-    let mobiliteitRadio = document.querySelector('input[name="mobiliteit"]:checked');
-    let mobiliteit = mobiliteitRadio ? mobiliteitRadio.value : null;
+    let alleenTraOfApk = geenOnderhoud || ((tra || apk || diagnose || transmissie || eindeGarantie || wisserbladen) && !heeftOnderhoud);
 
     let doen = []; let traBlok = []; let transmissieBlok = []; let nietDoen = new Set();
     
@@ -585,6 +835,7 @@ function bereken() {
     if (diagnose) { doen.push("Diagnose regel(s) in menu Z plaatsen", "Disclaimer regel toevoegen *00 DIS"); }
     if (transmissie) { transmissieBlok.push("DKG opboeken via AWP of via *00 SP0", "Indien niet aanwezig 'standaard omvang' toevoegen"); }
     if (eindeGarantie) { doen.push("Einde garantie in menu W zetten"); }
+    if (wisserbladen) { doen.push("Via AIR pakket juiste wisserbladen opboeken"); }
     
     if (remmen && !olie) { 
         doen.push("H111 toevoegen in menu remmen"); 
@@ -655,7 +906,7 @@ function bereken() {
 
     let resHtml = "";
 
-    if (vestiging === 'Oostzaan' || vestiging === 'Apeldoorn' || vestiging === 'Zwolle' || vestiging === 'Hoorn') {
+    if (MOBO_VESTIGINGEN.includes(vestiging)) {
         resHtml += `<div class="block red"><b>⚠️ VERVANGEND VERVOER:</b><div class="list-item" style="font-weight: bold; color: var(--danger);">LET OP, Vervangend vervoer boeken in Mobo.</div></div>`;
     }
 
@@ -683,22 +934,27 @@ function bereken() {
     }
     document.getElementById('klantbericht').value = BERICHTEN.aanhef + finalBody + BERICHTEN.afsluiting(vestiging);
     document.getElementById('copyBtn').disabled = false;
-    updateChecklist({ bsi, klant, apk, diagnose, tra, olie, rem, voertuig, heeftOnderhoud });
 }
 
 function resetForm() { 
+    huidigeSessieGeteld = false;
     document.querySelectorAll('input').forEach(el => { el.checked = false; el.disabled = false; delete el.dataset.manual; }); 
+    document.querySelectorAll('#checklist .check-item').forEach(el => el.classList.remove('checked', 'nvt', 'focus-item'));
+    document.querySelectorAll('#checklist .check-tag').forEach(el => el.textContent = '');
+    document.querySelectorAll('#checklist .check-item[data-key="debiteur"], #checklist .check-item[data-key="apk"], #checklist .check-item[data-key="emc"], #checklist .check-item[data-key="scm"]').forEach(el => el.classList.add('focus-item'));
     document.getElementById('resultaat').innerHTML = `<div class="block" style="border-left: 4px solid var(--dusseldorp-grey);"><b>Wacht op invoer</b>Selecteer links het klanttype en voertuigtype om het advies te genereren.</div>`; 
     document.getElementById('klantbericht').value = "";
     document.getElementById('copyBtn').disabled = true;
     document.getElementById('upsellWrapper').classList.add('hidden');
     document.getElementById('copyStatus').textContent = "";
-    document.querySelectorAll('#checklist li').forEach(li => li.classList.remove('dim'));
     ['olieOptie','transmissieOptie'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     updateMissingIndicator();
+    updateChecklistCounter();
 }
 
+renderDagteller(leesDagteller());
 updateMissingIndicator();
+updateChecklistCounter();
 </script>
 </body>
 </html>
